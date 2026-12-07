@@ -3,7 +3,8 @@ import {
   generatePalette, randomColor, inkFor, describeColor, normalizeHex, shadesOf, closestShadeIndex,
   MIN_COLORS, MAX_COLORS,
 } from './color.js';
-import { h, icon, iconButton, toast, copyText, paletteFormDialog, exportDialog } from './ui.js';
+import { h, icon, iconButton, toast, copyText, paletteFormDialog } from './ui.js';
+import { exportDialog } from './export.js';
 import * as data from './data.js';
 
 const HISTORY_LIMIT = 100;

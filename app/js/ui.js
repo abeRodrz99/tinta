@@ -34,6 +34,9 @@ const PATHS = {
   shuffle: '<path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.5 4-3.5M15 7h5M17 4l3 3-3 3M17 14l3 3-3 3"/>',
   dots: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
   open: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  download: '<path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 19h14"/>',
+  upload: '<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 19h14"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
   mark: '<circle cx="8" cy="12" r="6"/><circle cx="16" cy="12" r="6"/>',
 };
 
@@ -80,7 +83,7 @@ export async function copyText(text, what = 'Copied') {
 }
 
 // ---------- dialogs ----------
-function openDialog(content, { labelledBy, onClose } = {}) {
+export function openDialog(content, { labelledBy, onClose } = {}) {
   const dlg = h('dialog', { 'aria-labelledby': labelledBy }, content);
   dlg.addEventListener('close', () => { dlg.remove(); onClose?.(dlg.returnValue); });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close('cancel'); });
@@ -89,7 +92,7 @@ function openDialog(content, { labelledBy, onClose } = {}) {
   return dlg;
 }
 
-function strip(colors) {
+export function strip(colors) {
   return h('div', { class: 'mini-strip', 'aria-hidden': 'true' }, colors.map((c) => h('span', { style: { background: `#${c}` } })));
 }
 
@@ -144,55 +147,4 @@ export function paletteFormDialog({ title, colors, initial = {}, submitLabel, su
     nameInput.focus();
     nameInput.select();
   });
-}
-
-export function exportFormats(colors, name = 'palette') {
-  const url = `${location.origin}${location.pathname}#/generate/${colors.join('-')}`;
-  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'palette';
-  return {
-    Link: url,
-    CSS: `:root {\n${colors.map((c, i) => `  --${slug}-${i + 1}: #${c};`).join('\n')}\n}`,
-    JSON: JSON.stringify({ name, colors: colors.map((c) => `#${c}`) }, null, 2),
-    List: colors.map((c) => `#${c}`).join('\n'),
-  };
-}
-
-export function exportDialog(colors, name) {
-  const formats = exportFormats(colors, name);
-  const keys = Object.keys(formats);
-  let current = keys[0];
-  const pre = h('pre', { class: 'code-block', id: 'ex-panel', role: 'tabpanel', tabindex: '0' });
-  const tabs = keys.map((k) => h('button', {
-    type: 'button', role: 'tab', class: 'btn', id: `ex-tab-${k}`, 'aria-controls': 'ex-panel',
-    onclick: () => select(k),
-    onkeydown: (e) => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      const next = keys[(keys.indexOf(current) + d + keys.length) % keys.length];
-      select(next);
-      document.getElementById(`ex-tab-${next}`).focus();
-    },
-  }, k));
-  function select(k) {
-    current = k;
-    pre.textContent = formats[k];
-    pre.setAttribute('aria-labelledby', `ex-tab-${k}`);
-    tabs.forEach((t) => {
-      const on = t.id === `ex-tab-${k}`;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-    });
-  }
-  select(current);
-  const body = h('div', { class: 'dialog-body' },
-    h('h2', { class: 'dialog-title', id: 'ex-title' }, 'Export palette'),
-    strip(colors),
-    h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Format' }, tabs),
-    pre,
-    h('div', { class: 'dialog-actions' },
-      h('button', { type: 'button', class: 'btn', onclick: () => dlg.close() }, 'Close'),
-      h('button', { type: 'button', class: 'btn btn--primary', onclick: () => copyText(formats[current], `${current} copied`) }, icon('copy'), 'Copy')),
-  );
-  const dlg = openDialog(body, { labelledBy: 'ex-title' });
-  tabs[0].focus();
 }
