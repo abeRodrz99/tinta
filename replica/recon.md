@@ -11,6 +11,7 @@ only. No code, copy, icons or assets from the original.
 | S01 | Generator         | Full-screen row of colour columns; make new palettes fast | default, some locked, 2 colours (min), 10 colours (max), shades open, hex editing, invalid hex, mobile (stacked) |
 | S02 | Save dialog       | Name + tags for the current palette                 | empty name error, long name, saving, saved |
 | S03 | Export dialog     | Hand the palette off: link, CSS vars, JSON, hex list | copied |
+| S05 | Explore           | Premade palettes to browse, filter, open or save    | all, filtered, no matches, saved |
 | S04 | Saved palettes    | Library of the user's palettes                      | loading, empty, filled, search no-results, error, long names |
 
 ## Flows

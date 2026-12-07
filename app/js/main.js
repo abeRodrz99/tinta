@@ -2,6 +2,7 @@
 import { parsePaletteSlug } from './color.js';
 import { mountGenerator } from './generator.js';
 import { mountLibrary } from './library.js';
+import { mountExplore } from './explore.js';
 import { h } from './ui.js';
 
 const main = document.getElementById('main');
@@ -37,6 +38,10 @@ function route() {
     setNav('generate');
     document.title = 'Generator · Tinta';
     unmount = mountGenerator(main, { colors, sourceId: params.get('from') });
+  } else if (section === 'explore') {
+    setNav('explore');
+    document.title = 'Explore · Tinta';
+    unmount = mountExplore(main, { tag: slug });
   } else if (section === 'palettes') {
     setNav('palettes');
     document.title = 'Your palettes · Tinta';

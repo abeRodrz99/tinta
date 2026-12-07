@@ -12,13 +12,20 @@ F10,Readable text over any colour,must,S01,yes,WCAG contrast picks dark or light
 F11,Approximate colour name,could,S01,partial,Hue-family + tone words; not a named-colour dictionary
 F12,Harmony-aware generation,should,S01,partial,Random scheme per press (analogous/complementary/triadic/split/mono); user cannot pick one
 F13,Save palette with name and tags,must,S02,yes,Update or save-as-new when opened from the library
-F14,Export link / CSS / JSON / list,should,S03,partial,Text formats only; no PNG/PDF/SVG
+F14,Export link / CSS / JSON / list,should,S03,yes,"Link, CSS, SCSS, Tailwind, JSON, list, GIMP .gpl; copy or download"
 F15,List saved palettes,must,S04,yes,Skeleton loading; empty; error with retry
 F16,Search saved palettes,should,S04,yes,"Name, tag or hex"
 F17,Open saved palette in generator,must,S04,yes,
 F18,Rename saved palette,should,S04,yes,Name and tags
 F19,Delete saved palette with undo,must,S04,yes,Undo in toast for 6s
-F20,Accounts and cloud sync,should,S04,no,localStorage only; needs /replica-backend
+F20,Accounts and cloud sync,should,S04,no,Out of scope: user chose no accounts
 F21,Save individual colours,could,S04,no,
 F22,Image colour picker,could,-,no,
 F23,Drag-to-reorder by mouse,could,S01,no,
+F24,Download palette as PNG / SVG image,should,S03,yes,1600x900 with hex labels
+F25,Download Adobe swatch file (.ase),could,S03,yes,Not yet opened in Adobe apps to confirm
+F26,Back up and restore all saved palettes,should,S04,yes,"JSON file; restore merges, skips duplicates"
+F27,Browse premade palettes,should,S05,yes,36 original palettes
+F28,Filter premade palettes by mood,should,S05,yes,12 tags; filter lives in the URL
+F29,Save a premade palette to your palettes,should,S05,yes,One click; shows Saved
+F30,PDF export,could,S03,no,
