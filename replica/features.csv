@@ -1,0 +1,24 @@
+id,feature,priority,screen,clone,note
+F01,Generate new palette with one key,must,S01,yes,Space bar + Generate button (phones)
+F02,Lock a colour so it survives generation,must,S01,yes,First locked colour anchors the hue of new ones
+F03,Copy a colour's hex,must,S01,yes,Clipboard API with textarea fallback
+F04,Edit a colour by typing a hex,must,S01,yes,3 or 6 digits; inline error for bad input
+F05,Pick from shades of a colour,should,S01,yes,11 lightness steps; arrow keys + Escape
+F06,Add and remove colours (2-10),must,S01,yes,Add appends at the end; no insert-between yet
+F07,Reorder colours,should,S01,partial,Move earlier/later buttons; no drag
+F08,Undo / redo,should,S01,yes,Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y; 100 steps; locks are not undo steps
+F09,Palette lives in a shareable URL,must,S01,yes,#/generate/hex-hex-...; bad links fall back to a fresh palette
+F10,Readable text over any colour,must,S01,yes,WCAG contrast picks dark or light ink
+F11,Approximate colour name,could,S01,partial,Hue-family + tone words; not a named-colour dictionary
+F12,Harmony-aware generation,should,S01,partial,Random scheme per press (analogous/complementary/triadic/split/mono); user cannot pick one
+F13,Save palette with name and tags,must,S02,yes,Update or save-as-new when opened from the library
+F14,Export link / CSS / JSON / list,should,S03,partial,Text formats only; no PNG/PDF/SVG
+F15,List saved palettes,must,S04,yes,Skeleton loading; empty; error with retry
+F16,Search saved palettes,should,S04,yes,"Name, tag or hex"
+F17,Open saved palette in generator,must,S04,yes,
+F18,Rename saved palette,should,S04,yes,Name and tags
+F19,Delete saved palette with undo,must,S04,yes,Undo in toast for 6s
+F20,Accounts and cloud sync,should,S04,no,localStorage only; needs /replica-backend
+F21,Save individual colours,could,S04,no,
+F22,Image colour picker,could,-,no,
+F23,Drag-to-reorder by mouse,could,S01,no,
