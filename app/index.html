@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tinta</title>
+  <meta name="description" content="Build colour palettes fast and keep the ones you like.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='8' cy='12' r='6' fill='%233b3bd1'/%3E%3Ccircle cx='16' cy='12' r='6' fill='%23f78154' fill-opacity='.85'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app">
+    <header class="header">
+      <a class="brand" href="#/generate" aria-label="Tinta home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="6" fill="var(--color-accent)"/><circle cx="16" cy="12" r="6" fill="var(--color-art-2)" fill-opacity=".85"/></svg>
+        <span>Tinta</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#/generate" data-route="generate">Generator</a>
+        <a href="#/palettes" data-route="palettes">Your palettes</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <noscript><p>Tinta needs JavaScript to build palettes.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

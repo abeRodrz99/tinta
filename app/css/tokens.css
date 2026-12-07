@@ -1,0 +1,93 @@
+/* Design tokens. Components use only these. Source of truth: replica/design/tokens.md */
+:root {
+  /* colour roles */
+  --color-bg: #ffffff;
+  --color-surface: #f6f6f4;
+  --color-surface-raised: #ffffff;
+  --color-border: #e3e2de;
+  --color-border-strong: #c9c7c1;
+  --color-text: #1b1b1f;
+  --color-text-muted: #64636b;
+  --color-accent: #3b3bd1;
+  --color-accent-hover: #2d2db0;
+  --color-on-accent: #ffffff;
+  --color-danger: #b42318;
+  --color-danger-bg: #fdecea;
+  --color-focus: #3b3bd1;
+  --color-overlay: rgb(16 16 24 / 0.45);
+  --color-ink-on-light: #111114;
+  --color-ink-on-dark: #ffffff;
+  --color-veil-light: rgb(255 255 255 / 0.18);
+  --color-veil-dark: rgb(0 0 0 / 0.10);
+  --color-skeleton: #ecebe7;
+  --color-skeleton-shine: #f6f5f2;
+  --color-toast-bg: #1b1b1f;
+  --color-toast-text: #ffffff;
+  --color-art-1: #f2c14e;
+  --color-art-2: #f78154;
+  --color-art-3: #4d9078;
+  --color-art-4: #3b3bd1;
+
+  /* type */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-hex: clamp(1.1rem, 2.2vw, 1.9rem);
+  --weight-regular: 400;
+  --weight-medium: 550;
+  --weight-bold: 700;
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --tracking-hex: 0.04em;
+
+  /* space (4px grid) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* size */
+  --size-header: 3.5rem;
+  --size-toolbar: 3.25rem;
+  --size-icon: 1.25rem;
+  --size-icon-btn: 2.5rem;
+  --size-card-strip: 6rem;
+  --size-dialog: 30rem;
+  --size-content: 72rem;
+  --size-card-min: 16rem;
+  --size-swatch-min-mobile: 4.5rem;
+  --size-border: 1px;
+  --size-focus: 2px;
+
+  /* radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px;
+
+  /* shadow */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 6px 20px rgb(0 0 0 / 0.10);
+  --shadow-lg: 0 20px 50px rgb(0 0 0 / 0.20);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-med: 220ms;
+
+  /* layers */
+  --z-toolbar: 10;
+  --z-popover: 20;
+  --z-toast: 40;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-med: 0ms; }
+}
