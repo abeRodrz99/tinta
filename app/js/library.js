@@ -1,5 +1,6 @@
 // S04 Saved palettes: list, search, open, rename, export, copy link, delete with undo.
-import { h, icon, iconButton, toast, copyText, paletteFormDialog, exportDialog, exportFormats } from './ui.js';
+import { h, icon, iconButton, toast, copyText, paletteFormDialog } from './ui.js';
+import { exportDialog, paletteLink, downloadBlob } from './export.js';
 import * as data from './data.js';
 
 const dateFmt = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
@@ -22,6 +23,9 @@ export function mountLibrary(root) {
       h('div', {}, h('h1', {}, 'Your palettes'), countEl),
       h('div', { class: 'grow' }),
       h('div', { class: 'field' }, h('label', { for: 'lib-search', class: 'visually-hidden' }, 'Search your palettes'), search),
+      h('button', { type: 'button', class: 'btn', onclick: backup, title: 'Download every saved palette as one file' }, icon('download'), 'Back up'),
+      h('label', { class: 'btn', for: 'lib-restore', title: 'Add palettes from a backup file' }, icon('upload'), 'Restore'),
+      h('input', { type: 'file', id: 'lib-restore', class: 'visually-hidden', accept: '.json,application/json', onchange: restore }),
       h('a', { class: 'btn btn--primary', href: '#/generate' }, icon('plus'), 'New palette'),
     ),
     body,
@@ -70,7 +74,9 @@ export function mountLibrary(root) {
         h('div', { class: 'state-art', 'aria-hidden': 'true' }, h('span'), h('span'), h('span'), h('span')),
         h('h2', {}, 'Nothing saved yet'),
         h('p', {}, 'Make a palette in the generator and press Save. It will show up here.'),
-        h('a', { class: 'btn btn--primary', href: '#/generate' }, 'Open the generator'),
+        h('div', { class: 'dialog-actions' },
+          h('a', { class: 'btn', href: '#/explore' }, 'Browse premade palettes'),
+          h('a', { class: 'btn btn--primary', href: '#/generate' }, 'Open the generator')),
       ));
       return;
     }
@@ -99,7 +105,7 @@ export function mountLibrary(root) {
       const items = [
         ['Rename', () => rename(p)],
         ['Export', () => exportDialog(p.colors, p.name)],
-        ['Copy link', () => copyText(exportFormats(p.colors, p.name).Link, 'Link copied')],
+        ['Copy link', () => copyText(paletteLink(p.colors), 'Link copied')],
         ['Delete', () => remove(p), 'danger'],
       ];
       const list = h('ul', { class: 'menu-list', role: 'menu', 'aria-label': `Actions for ${p.name}` },
@@ -165,6 +171,36 @@ export function mountLibrary(root) {
       palettes = before;
       renderList();
       toast(`Couldn't delete: ${err.message}`);
+    }
+  }
+
+  async function backup() {
+    try {
+      const payload = await data.exportAll();
+      if (!payload.palettes.length) { toast('Nothing to back up yet.'); return; }
+      const day = new Date().toISOString().slice(0, 10);
+      downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), `tinta-backup-${day}.json`);
+    } catch (err) {
+      toast(`Couldn't back up: ${err.message}`);
+    }
+  }
+
+  async function restore(e) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      if (file.size > 5_000_000) throw new Error('That file is too big to be a backup.');
+      let payload;
+      try { payload = JSON.parse(await file.text()); } catch { throw new Error('That file is not valid JSON.'); }
+      const { added, skipped, invalid } = await data.importPalettes(payload);
+      const parts = [`${added} added`];
+      if (skipped) parts.push(`${skipped} already here`);
+      if (invalid) parts.push(`${invalid} unreadable`);
+      toast(`Restore: ${parts.join(', ')}`);
+      if (added) load();
+    } catch (err) {
+      toast(`Couldn't restore: ${err.message}`);
     }
   }
 

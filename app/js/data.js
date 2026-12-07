@@ -1,3 +1,5 @@
+import { normalizeHex } from './color.js';
+
 // Fake data layer backed by localStorage. Every function is async and keeps the
 // signature a real API client would have, so swapping it changes no screen code.
 
@@ -90,4 +92,40 @@ export async function restorePalette(palette) {
   const list = read().filter((x) => x.id !== palette.id);
   write([palette, ...list]);
   return palette;
+}
+
+/** Everything saved, as a backup file body. */
+export async function exportAll() {
+  await wait();
+  return { app: 'tinta', version: 1, exportedAt: new Date().toISOString(), palettes: read() };
+}
+
+/**
+ * Merges palettes from a backup. Skips ones already here (same id, or same name
+ * and colours). Returns { added, skipped, invalid }.
+ */
+export async function importPalettes(payload) {
+  await wait();
+  const incoming = Array.isArray(payload) ? payload : payload?.palettes;
+  if (!Array.isArray(incoming)) throw new Error('That file is not a Tinta backup.');
+  const list = read();
+  const sig = (p) => `${p.name.toLowerCase()}|${p.colors.join('-')}`;
+  const have = new Set(list.flatMap((p) => [p.id, sig(p)]));
+  let added = 0, skipped = 0, invalid = 0;
+  const now = Date.now();
+  for (const raw of incoming) {
+    let clean;
+    try {
+      clean = validate({ ...raw, colors: (raw?.colors ?? []).map((c) => normalizeHex(String(c))) });
+      if (clean.colors.some((c) => c === 'null') || clean.colors.length > 10) throw new Error();
+    } catch { invalid += 1; continue; }
+    if (have.has(raw.id) || have.has(sig(clean))) { skipped += 1; continue; }
+    const p = { id: typeof raw.id === 'string' ? raw.id : newId(), ...clean,
+      createdAt: Number(raw.createdAt) || now, updatedAt: Number(raw.updatedAt) || now };
+    list.push(p);
+    have.add(p.id); have.add(sig(p));
+    added += 1;
+  }
+  write(list);
+  return { added, skipped, invalid };
 }
