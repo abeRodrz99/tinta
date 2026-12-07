@@ -11,9 +11,10 @@ const HISTORY_LIMIT = 100;
 
 export function mountGenerator(root, { colors: initial, sourceId }) {
   let refocus = null; // hex input index to return focus to after Enter
+  const startColors = initial ?? generatePalette(Array(5).fill('000000'), Array(5).fill(false));
   const state = {
-    colors: initial ?? generatePalette(Array(5).fill('000000'), Array(5).fill(false)),
-    locked: (initial ?? Array(5)).map(() => false),
+    colors: startColors,
+    locked: startColors.map(() => false), // one real entry per colour (a sparse array makes every() vacuously true)
     past: [],
     future: [],
     editing: null,
@@ -46,7 +47,7 @@ export function mountGenerator(root, { colors: initial, sourceId }) {
     render();
   }
   const generate = () => {
-    if (state.locked.every(Boolean)) { toast('Every colour is locked. Unlock one to generate.'); return; }
+    if (state.locked.length && state.locked.every(Boolean)) { toast('Every colour is locked. Unlock one to generate.'); return; }
     commit(() => { state.colors = generatePalette(state.colors, state.locked); });
   };
   const toggleLock = (i) => {
