@@ -21,6 +21,8 @@ Then open http://localhost:5173.
 
 Any static host works. Serve the `app` folder (no build command). Routing uses `#` URLs, so no rewrite rules are needed.
 
+**Vercel:** `vercel.json` already points Vercel at `app/`. Import the repo with the default settings (Root Directory left blank).
+
 ## Layout
 
 - `app/` — the site (`index.html`, `css/tokens.css` design tokens, `css/app.css`, `js/*` modules)
